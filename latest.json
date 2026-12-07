@@ -1,17 +1,17 @@
 {
-  "version": "0.0.1",
-  "build": 1,
+  "version": "0.0.2",
+  "build": 2,
   "packageName": "com.lx0507.workledger",
   "minSupportedBuild": 1,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.1/work-ledger-v0.0.1.apk",
-  "sizeBytes": 65097162,
-  "sha256": "53a978012d75b45b17823240b7fd8488afe7434bcd472c4760dd5812cdd9f288",
-  "publishedAt": "2026-12-07T01:00:51.344Z",
-  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.1（构建号 1）\n\n首个可安装的正式签名版本，验证安装、关于页与 OTA 链路。\n\n- 应用骨架：首页、关于页\n- 关于页展示版本号与构建号\n- 作者信息与微信二维码\n- 离线优先，本地 SQLite 存储，不上传任何账目\n- 包名 `com.lx0507.workledger`，正式签名（SHA-256 见 README）\n- 内置 OTA 检查更新（镜像优先、GitHub 直连兜底）\n- 同步发布到公开快照仓 `LX0507/work-ledger-ota` 的 Release 与 `latest.json`",
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.2/work-ledger-v0.0.2.apk",
+  "sizeBytes": 75158490,
+  "sha256": "89537f39a8fa84fbafed0b49b005eb35966e99597bda849a860623628c6cfbd7",
+  "publishedAt": "2026-12-07T02:25:44.641Z",
+  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.2（构建号 2）\n\nP0 主体功能落地：记工、账期、汇总、数据四块接上真实数据库，首页与设置页串起来。\n\n- 记工：选项目、工序、数量、单位、单价、日期、备注；金额 = 数量 × 单价，四舍五入到分；保存时自动落当月账期\n- 账期：按项目按月自动开账期，支持记收款、记借支、加应收、调整金额；尾款 = 应付 − 已收 − 借支（可为负）\n- 汇总：本月记工/收款/笔数 + 按项目合计与尾款进度\n- 数据：项目与常用单价管理、导出 CSV 明细（系统分享，带 BOM 方便 Excel 打开）\n- 关于页：补「软件介绍」「软件使用说明」「作者信息」，微信二维码 180px 居中\n- OTA：启动静默检查强制更新，设置页可手动检查更新\n- 单元测试 12 条：金额解析格式、结算口径、跨设备合并规则\n\n## v0.0.1（构建号 1）\n\n首个可安装的正式签名版本，验证安装、关于页与 OTA 链路。",
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.1/work-ledger-v0.0.1.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.1/work-ledger-v0.0.1.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.1/work-ledger-v0.0.1.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.2/work-ledger-v0.0.2.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.2/work-ledger-v0.0.2.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.2/work-ledger-v0.0.2.apk"
   ]
 }

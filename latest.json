@@ -1,27 +1,28 @@
 {
-  "version": "0.2.1",
-  "build": 21,
+  "version": "0.2.2",
+  "build": 22,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 11,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
+  "minSupportedBuild": 12,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
   "sizeBytes": 65794992,
-  "sha256": "e745c16f3609b77baad0e6e0237dd29668b307d6e43a1c01cafd01bdb97a4d01",
-  "publishedAt": "2026-12-07T08:11:08.011Z",
+  "sha256": "89b9c788e80342706317c296708a96089b8f62e371c986674e2c54294257fa69",
+  "publishedAt": "2026-12-07T09:03:52.889Z",
   "changelog": [
-    "换机传数据不用扫码了：同一个 Wi-Fi 下点「接收数据」，一两秒就列出对方；点它、输 6 位配对码、收完给合并摘要。相机这条路彻底放弃，包体从 80.1 MB 降到 65.8 MB",
-    "找不到对方就手输：接收页有「手动填地址」，填前一台手机上显示的 192.168.1.5:54321 加配对码也能通",
-    "电脑上看账地址短了：http://192.168.1.23:54321/?t=K7F2QD，配对码只要 6 位，念着能输",
-    "点开一条记工能看详情：怎么算的、备注、现场照片（点开全屏可放大），可「照这笔记一笔」或删除",
-    "工序和自建类型长按就能删掉，删掉后不再出现在选择里，记过的账一条不动",
-    "材料垫付：记支出时勾上「老板会报销」，就记成那个工地的应收，不算支出",
-    "字号再收一点：正文 15sp、汇总累计 16、首页待收合计不再用大标题、本月支出 22",
-    "修账不平：删掉的账期金额不再留在「按项目」累计里",
-    "新增配对码与记工明细行两类单测，35 条全过"
+    "v0.2.2（构建号 22）",
+    "这版砍掉两样东西、再修几处隐患：记工里的「工序」这一层没了，Actions 缓存也不留了；剩下的都是收尾。功能一条没减，账一分不动。",
+    "- **「工序」整体移除**：记工表单只剩「项目 → 类型」两步，单位和单价跟着类型走，少点一下。内置的 8 个工序（点工 / 包工 / 木工 / 瓦工 / 水电 / 油漆 / 安装 / 杂工）与「＋新工序」入口一起删掉；自建类型仍然长按可删。**数据表升到 7**：`work_records` 删 `process` 列，同时清掉 `categories` 里的工序行与 settings 里的 `last_process` / `preset:*`——删列不可逆，升级前那份自动备份（`backups/upgrade-*.sqlite`）就是回退路径",
+    "- 连带改动：记工明细的搜索提示改成「搜项目、备注、单位」，账期明细与「电脑上看账」网页不再显示工序列，CSV 导出与换机快照也一起去掉这一列（老快照里多出来的 `process` 字段读的时候直接忽略）",
+    "- **不留 Actions 缓存了**：上一阶段加的缓存清理工作流（`.github/workflows/cache-cleanup.yml`）整个删除，`release-ota.yml` 也不再 `cache: true`，历史缓存用 REST 清空。缓存占的是 Private 仓库同一份存储配额，几个 GB 的 flutter / gradle 缓存长期不该留；代价是每次构建重新拉依赖、多花 5–8 分钟（仍在 35 分钟超时之内）",
+    "- 修 4 处「弹窗 / 选择器还没关完就取 `ScaffoldMessenger`」的时序问题（记支出新增与编辑、账期改收款金额、恢复备份确认），避免页面被系统回收时取 context 报错",
+    "- **双击保存不会再多建一条账期**：`ensureLedger` 原来是「先查后插」两步，改成在一个事务里查 + 插；之前连点两下能插出两条同月账期，应收翻倍",
+    "- 首页「待收合计」金额加 148dp 上限 + 缩字，副标题单行省略；「本月支出 / 净收」两段各让一半、按需缩字，暗色主题下支出图标也跟着变亮；「最近记工」副标题单行省略，长项目名不再把卡片撑高",
+    "- 记工详情页顶部改成两列：左边项目名（最多 2 行）+ 日期，右边金额贴右上，和列表页「金额靠右」的读法一致，首屏能多露一行",
+    "- 顺手把两处 `const` 收紧（`bill_card.dart` 的分割线、记工表单的分段按钮样式）；`flutter analyze` 0 error / 0 warning，剩下的全是 info"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk"
   ]
 }

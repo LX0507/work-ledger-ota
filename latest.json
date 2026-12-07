@@ -1,30 +1,28 @@
 {
-  "version": "0.2.0",
-  "build": 20,
+  "version": "0.2.1",
+  "build": 21,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 10,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
-  "sizeBytes": 80158358,
-  "sha256": "de0b9a5df66b46f6d09bc352a120bc6241757419f008a6ab141a6019baf1f160",
-  "publishedAt": "2026-12-07T07:09:39.76Z",
+  "minSupportedBuild": 11,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
+  "sizeBytes": 65794992,
+  "sha256": "e745c16f3609b77baad0e6e0237dd29668b307d6e43a1c01cafd01bdb97a4d01",
+  "publishedAt": "2026-12-07T08:11:08.011Z",
   "changelog": [
-    "v0.2.0（构建号 20）",
-    "记工不再只有「数量 × 单价」一种算法。",
-    "- 记工分三类（类型还能自己加）：",
-    "- **天工**：点「半天」或「一天」，填日单价，合计自动算出一半或一天",
-    "- **计量**：工作内容 × 数量 × 单价；一条填不完就「添加一条工作内容」，最后自动汇总（原来的按件按米归到这条）",
-    "- **其他**：材料代购、临时帮工这种说不清算法的，直接填这一笔多少钱",
-    "- 三类都能写备注、都能附照片；「保存，再记一笔」只清这一笔的内容，项目/类型/工序/单价留着",
-    "- 明细按类型说话：天工写「半天 / 一天」，计量写工作内容（多条写「N 项工作内容」），不再一律显示数量 × 单价",
-    "- 数据表升到 6：`work_records` 加 `kind`（类型）与 `lines_json`（计量明细），老库就地加列、账一条不动；换机传数据把类型与明细一起带走，老快照没有这两项就按「计量 + 一笔数量×单价」读",
-    "- 字不再撑破版面：正文约 16sp、按钮 16sp / 52dp；手机把显示大小调到最大时最多按 1.2 倍算，看不清再用「更大字」放大一档（总倍率不超过 1.4）",
-    "- 「我的」去掉 GitHub 入口：「关于」只剩软件介绍 / 使用说明 / 作者微信与二维码",
-    "- 修「接收数据」调不起相机（报 null object reference）：页面出来后才启相机，失败还给「重试」与「从相册选二维码」两条退路"
+    "v0.2.1（构建号 21）",
+    "这版主要是把上一版没做好的地方补齐：传数据不再靠相机，记工能看详情，垫付的钱终于知道该记哪儿。",
+    "- **换机传数据不用扫码了**：两台手机连同一个 Wi-Fi，点「接收数据」一两秒就列出对方手机；点它 → 输 6 位配对码 → 收完给合并摘要。相机这条路（v0.2.0 报 `null object reference`、页面全白）彻底放弃，`mobile_scanner` / `qr_flutter` 两个依赖一起删掉，APK 从 80.1 MB 降到 65.8 MB",
+    "- 找不到对方就手输：接收页有「手动填地址」，填前一台手机上显示的 `192.168.1.5:54321` 加配对码也能通（路由器禁广播时的兜底）",
+    "- **电脑上看账的地址短了**：`http://192.168.1.23:54321/?t=K7F2QD`，配对码从 32 位十六进制缩成 6 位（去掉 0/1/I/O，念着能输），也不再显示二维码",
+    "- **点开一条记工能看详情**（新页 `/work/detail/:id`）：金额、日期、类型与工序、「怎么算的」（计量逐条列数量 × 单价）、备注、现场照片点开全屏可放大；底部「照这笔记一笔（记到今天）」，右上角能删。首页「最近记工」与明细列表点哪条都进这里",
+    "- **工序和自建类型长按就能删掉**（表单上写着「长按可以删掉」），删掉后不再出现在选择里，记过的账一条不动",
+    "- **材料垫付不再一律算支出**：记支出时选了工地，会多一个「老板会报销」开关——勾上就记进那个工地当月账期的**其他应收**（到账时去账期里点收款），不勾才算支出、只减净收入",
+    "- 字号再收一点：正文 15sp（`textTheme` 1.08）、按钮 15sp / 50dp；汇总页「累计」金额 18→16，首页「待收合计」不再用大标题样式，「本月支出」26→22，统计块统一 18sp 并防溢出",
+    "- 修账不平：删掉的账期金额原来还留在「按项目」累计里（收款/借支/应收三个子查询没过滤 `deleted_at`），现在两边一致"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.1/work-ledger-v0.2.1.apk"
   ]
 }

@@ -1,17 +1,17 @@
 {
-  "version": "0.0.6",
-  "build": 6,
+  "version": "0.0.7",
+  "build": 7,
   "packageName": "com.lx0507.workledger",
   "minSupportedBuild": 1,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.6/work-ledger-v0.0.6.apk",
-  "sizeBytes": 79239302,
-  "sha256": "c1a26b8570d77a6c74ee0ffd7d37c0d8f886aca27066ded5db7de5919a318829",
-  "publishedAt": "2026-12-07T02:58:57.066Z",
-  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.6（构建号 6）\n\n数据能带走了：卸载前导出备份，重装后一键合并回来。\n\n- 导出备份：整本账（项目、记工、账期、收款、借支、应收、设置）打成一份 JSON，直接分享到微信/网盘存着\n- 从备份恢复：本机留最近 3 份可直接选，也能从手机里挑之前存的那份 JSON\n- 恢复走「换机传数据」同一套合并规则：按 uuid 去重，手机上新记的不会被旧备份覆盖，重复的不会加两遍\n- 备注里说明恢复只合并、不删除，避免误以为会覆盖\n\n## v0.0.5（构建号 5）\n\n汇总页有了图，一眼看出哪几天在干、钱压在哪个工地。\n\n- 最近 7 天记工柱状图：点柱子看当天金额，今天固定标「今天」\n- 本月按项目占比：饼图 + 图例（项目名、百分比），超过 6 个项目只列前 6",
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.7/work-ledger-v0.0.7.apk",
+  "sizeBytes": 79239370,
+  "sha256": "83087af286fb81432a15fdecfed6e9eb4ed50f0e481eaa3de72c033a69061426",
+  "publishedAt": "2026-12-07T03:09:45.009Z",
+  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.7（构建号 7）\n\n对账催款一句话发出去，记工连着记不用来回点。\n\n- 账期页右上角「把这份账发给他」：生成一段话（项目、月份、应付、已收、借支、尾款、约定结账日）直接发微信/短信，对方不用装 App\n- 结清的账说「已经结清」，不再列尾款；有借支才出借支行\n- 记工页新增「保存，再记一笔」：留在原页面，项目/工序/单价不动，只清数量、备注、照片\n- 3 条单测覆盖话术（正常、有借支且结清、设了结算日）\n\n## v0.0.6（构建号 6）\n\n数据能带走了：卸载前导出备份，重装后一键合并回来。\n\n- 导出备份：整本账（项目、记工、账期、收款、借支、应收、设置）打成一份 JSON，直接分享到微信/网盘存着\n- 从备份恢复：本机留最近 3 份可直接选，也能从手机里挑之前存的那份 JSON",
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.6/work-ledger-v0.0.6.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.6/work-ledger-v0.0.6.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.6/work-ledger-v0.0.6.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.7/work-ledger-v0.0.7.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.7/work-ledger-v0.0.7.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.7/work-ledger-v0.0.7.apk"
   ]
 }

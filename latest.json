@@ -1,17 +1,27 @@
 {
-  "version": "0.1.4",
-  "build": 14,
+  "version": "0.1.5",
+  "build": 15,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 4,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.4/work-ledger-v0.1.4.apk",
-  "sizeBytes": 79616894,
-  "sha256": "0d8bc094829d6ac3bd5eaf0b332a9285f81d1eaea36cbd32a9e81ef5bcb92f6b",
-  "publishedAt": "2026-12-07T04:51:42.628Z",
-  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.1.4（构建号 14）\n\n翻旧账不用一条条拉。\n\n- 记工明细顶部新增搜索框：输工地名、工序、单位或备注，输入即筛，不用点回车\n- 搜不到时提示换个词，右上角 × 一键清空\n\n## v0.1.3（构建号 13）\n\n照这笔记：常用的那一笔不用重填，点一下复制到今天。\n\n- 记工明细每条右侧新增「照这笔记一笔」：项目、工序、数量、单位、单价、备注照搬，日期换成今天，并自动落到当月账期\n- 记完弹出提示，直接看到金额\n\n## v0.1.2（构建号 12）",
+  "minSupportedBuild": 5,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.5/work-ledger-v0.1.5.apk",
+  "sizeBytes": 79830522,
+  "sha256": "9852ba39092ef0918d11ac79deeae9d2ed45fb5d43d7051b393d390839c7555f",
+  "publishedAt": "2026-12-07T05:27:06.387Z",
+  "changelog": [
+    "v0.1.5（构建号 15）",
+    "这次修好了「检查更新一直失败」，记工也按件、按米更快了。",
+    "- 修复检查更新/下载更新失败：线上版本清单里的更新说明是整段文字，客户端却按列表读，读一次就整份清单解析失败，表现为「所有线路都无法获取更新信息」（两侧都已兼容）",
+    "- 检查更新失败时不再只弹一句话：会列出每条线路的具体情况（HTTP 状态、超时、校验不符），并给出可手动安装的下载页地址",
+    "- 清单线路增加 jsDelivr 兜底，国内直连 GitHub 不通时也能拿到版本信息；下载线路按「gh-proxy → ghfast → ghproxy → 官方」重排并清理半截文件",
+    "- 记工按件/按米更顺手：每个工序记住上次的单位与单价，射灯安装 5 元/个、灯带安装 15 元/米，点一下工序就带出来，只改数量即可",
+    "- 工序可自建：记工页「＋新工序」直接加（射灯安装、灯带安装、打孔等），不用去设置里绕",
+    "- 新增「记支出」：材料垫付、交通、伙食、房租、工具、其他，可挂工地；本月卡与汇总页显示支出与净收入（支出只减净收入，不冲抵账期尾款）",
+    "- 账本导出 CSV 带上支出行，电脑上看账首页也能看到本月支出与净收入"
+  ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.4/work-ledger-v0.1.4.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.4/work-ledger-v0.1.4.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.4/work-ledger-v0.1.4.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.5/work-ledger-v0.1.5.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.5/work-ledger-v0.1.5.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.5/work-ledger-v0.1.5.apk"
   ]
 }

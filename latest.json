@@ -4,9 +4,9 @@
   "packageName": "com.lx0507.workledger",
   "minSupportedBuild": 1,
   "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.1/work-ledger-v0.0.1.apk",
-  "sizeBytes": 65097306,
-  "sha256": "dc84557d59afa2e87ad31612d230274c99c03b65721b2a6c14887798feaabbb1",
-  "publishedAt": "2026-12-07T00:30:10.553Z",
+  "sizeBytes": 65097162,
+  "sha256": "53a978012d75b45b17823240b7fd8488afe7434bcd472c4760dd5812cdd9f288",
+  "publishedAt": "2026-12-07T01:00:51.344Z",
   "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.1（构建号 1）\n\n首个可安装的正式签名版本，验证安装、关于页与 OTA 链路。\n\n- 应用骨架：首页、关于页\n- 关于页展示版本号与构建号\n- 作者信息与微信二维码\n- 离线优先，本地 SQLite 存储，不上传任何账目\n- 包名 `com.lx0507.workledger`，正式签名（SHA-256 见 README）\n- 内置 OTA 检查更新（镜像优先、GitHub 直连兜底）\n- 同步发布到公开快照仓 `LX0507/work-ledger-ota` 的 Release 与 `latest.json`",
   "force": false,
   "mirrors": [

@@ -1,27 +1,28 @@
 {
-  "version": "0.2.3",
-  "build": 23,
+  "version": "0.2.4",
+  "build": 24,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 13,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
-  "sizeBytes": 66188272,
-  "sha256": "2c4e97291cf55fb8f80886001c2a3a5ccc4343fb2ef739468c268ac06516fda5",
-  "publishedAt": "2026-12-07T10:44:30.714Z",
+  "minSupportedBuild": 14,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.4/work-ledger-v0.2.4.apk",
+  "sizeBytes": 66204652,
+  "sha256": "fcc43ed0018e399bbf6798a6d4d927a97382198c6b638eedc36dd1fadf30243f",
+  "publishedAt": "2026-12-07T11:13:10.207Z",
   "changelog": [
-    "v0.2.3（构建号 23）· 导出明细换成 5 张表的 Excel 工作簿",
-    "「我的 › 导出明细」现在导出 xlsx：说明 / 工时明细 / 收入 / 账期 / 支出，各带合计行，金额两位小数",
-    "工作内容单独一列（多行明细用「；」连接），多行时数量与单价留空，避免出现假等式",
-    "收入表按「收款 / 借支」分行并带账期；账期表 14 列，状态现算（已结清 / 逾期 / 未结清）",
-    "电脑上的只读网页多一个「下载 Excel」：/export.xlsx，和手机导出同一份工作簿",
-    "CSV 修成固定 9 列，支出行的分类归到「分类」列，不再挤到备注、也不会多出第 9 列",
-    "依赖 csv 删掉换成 archive（MIT，xlsx 本质是 zip），APK 反而小了一点",
-    "有表头的表现在会校验行宽，列数错位当场报错，不再偷偷跑到隔壁列",
-    "数据表版本没变（v7），覆盖安装即升级，原有数据保留"
+    "v0.2.4（构建号 24）",
+    "换机最气的不是丢账，是账还在、照片全成了「照片不在这台手机上了」。这版把**照片也当成数据**搬：换机传数据、导出备份、从备份恢复，三条路都带走照片；顺手去掉电脑网页那个没用的 CSV 下载，再把首页和汇总里挤成一团的大数字收拾一下。",
+    "- **换机传数据带照片**：快照 JSON 里只有照片**文件名**（`photos/wk_xxx.jpg` 的 basename），新手机按名字一张张来取 —— `GET /photo?name=…`（同 token、同网段、只读、带 `content-length`）。落盘后写进库的是**这台手机上的绝对路径**，所以「记工详情」里直接能看，不再提示缺失",
+    "- **照片在事务外先落地**：几十张照片的网络/文件 IO 不压在数据库事务里，`applySnapshot` 先把这批记录要用的照片弄到 `photos/`，事务里只查 `name → 本机路径`；拿不到的那张保留对端路径（界面照旧提示缺照片），账目一条不丢",
+    "- **对端给的名字只当文件名用**：`localPhotoPath` / `savePhotoBytes` 挡住 `../`、绝对路径、`.hidden` 这类名字，对端发什么都写不到 `photos/` 之外",
+    "- **导出备份变成自给自足**：`writeBackup` 把照片 base64 也写进 JSON（`photos: [{name, data}]`），一台新手机只靠这一份文件就能把账和照片一起恢复；恢复走同一套 `applySnapshot`，报告里多一句「照片 N 张 / 缺照片 M 张」",
+    "- **配对会话不再一取完就关**：`/export` 之后服务继续开着等照片，新手机取完（数据和照片）打 `/bye` 才关；老版本手机不打 `/bye` 也不会一直开着 —— 有人来过之后 2 分钟没动静自动关，整体 10 分钟 TTL 不变",
+    "- **电脑上看账去掉「下载 CSV」**：只留「下载 Excel」（和手机上同一份 5 张表工作簿）与「下载 JSON」，导航少一个入口；`/export.csv` 路由、`_csv` / `_csvCell` 与 `LedgerRepo.exportRows`（唯一调用方就是它）一并删掉",
+    "- **统计数字不再折行**：`StatBlock` 的数字固定一行（`maxLines: 1` + `FittedBox.scaleDown`），字号可传 —— 一行三格（首页记工/已收/笔数、汇总记工/收款/笔数、累计记工/已收/待收）用 16，一行两格（支出/净收入）用 17；18px 遇上「¥12,345.00」会挤成两行或截断",
+    "- 新增 `test/photo_store_test.dart` 2 条（文件名归一、路径穿越挡住），全仓 42 条测试全过；`flutter analyze` 0 error / 0 warning"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.4/work-ledger-v0.2.4.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.4/work-ledger-v0.2.4.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.4/work-ledger-v0.2.4.apk"
   ]
 }

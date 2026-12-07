@@ -1,24 +1,26 @@
 {
-  "version": "0.1.7",
-  "build": 17,
+  "version": "0.1.9",
+  "build": 19,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 7,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.7/work-ledger-v0.1.7.apk",
-  "sizeBytes": 79863250,
-  "sha256": "9220048878e4924b5f27d0c3df1f1d319f07096714232d71a8b99adbbe4a5009",
-  "publishedAt": "2026-12-07T05:47:36.012Z",
+  "minSupportedBuild": 9,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
+  "sizeBytes": 79879762,
+  "sha256": "8f95c0be24b7e01cf5425c2837b89470365911de2720c05101b17baf582cf0f6",
+  "publishedAt": "2026-12-07T06:11:04.291Z",
   "changelog": [
-    "v0.1.7（构建号 17）",
-    "工地上的手误和换手机都能兜住了。",
-    "- 支出记错了能改：在支出页点那一条，金额、类别、日期、备注、关联工地都能重填；改完本月净收入跟着变",
-    "- 账期能按项目收了：工地多了以后，账期页顶上多一排项目筛选（只有一个项目时不显示），「全部」照旧",
-    "- 升级前自动备份一次数据库：构建号变了才拷，放在私有目录 backups/upgrade-*.sqlite，只留最近 3 份；新版本万一起不来，数据还在（连 -wal 一起拷，拷的是能开的库）",
-    "- 备份清理按修改时间排（原来按文件名排，构建号 10 会排在 9 前面）"
+    "v0.1.9（构建号 19）",
+    "上个把月挣了多少，现在能往前翻了。",
+    "- 汇总页能切月份：顶上一张卡默认本月，点 ‹ › 往前翻，翻回本月到底；记工、收款、笔数、支出、净收入跟着变",
+    "- 「按项目」饼图跟着所选月份走，标题写清是哪个月",
+    "- 新加「累计」一张卡：所有工地累计记工、已收、待收（待收橙色），不用再自己把各工地尾款加一遍",
+    "- 账期页顶上多一张「待收合计」：所有没结完的账期加起来还差多少，几笔没收完、几笔过了约定结算日（逾期标红）",
+    "- 记工明细顶上多一行「共 N 笔 · 合计 ¥…」，跟着项目筛选和搜索一起变，不用自己数",
+    "- 方案文档 §3.6 按真实界面重写（原来写的日/周/月切换与汇总页导出并不存在：表格在「我的 › 导出明细」）"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.7/work-ledger-v0.1.7.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.7/work-ledger-v0.1.7.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.7/work-ledger-v0.1.7.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk"
   ]
 }

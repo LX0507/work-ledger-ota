@@ -1,27 +1,28 @@
 {
-  "version": "0.1.9",
-  "build": 19,
+  "version": "0.2.0",
+  "build": 20,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 9,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
-  "sizeBytes": 79879762,
-  "sha256": "8f95c0be24b7e01cf5425c2837b89470365911de2720c05101b17baf582cf0f6",
-  "publishedAt": "2026-12-07T06:11:04.291Z",
+  "minSupportedBuild": 10,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
+  "sizeBytes": 80158358,
+  "sha256": "de0b9a5df66b46f6d09bc352a120bc6241757419f008a6ab141a6019baf1f160",
+  "publishedAt": "2026-12-07T07:09:39.760Z",
   "changelog": [
-    "v0.1.9（构建号 19）· 也含 v0.1.8 的改动",
-    "汇总页能切月份：点 ‹ › 往前翻，记工、收款、支出、净收入跟着变",
-    "汇总页的按项目饼图跟着所选月份走",
-    "汇总页新加「累计」：所有工地的记工、已收、待收（待收橙色）",
-    "账期页顶上「待收合计」：还差多少、几笔没结、几笔逾期",
-    "记工明细顶上一行「共 N 笔 · 合计」，跟着筛选与搜索变",
-    "支出能按工地筛；收款/借支记错金额点一条就能改（v0.1.8）",
-    "常用工地可置顶：项目左边图钉，置顶排最前，换机传数据一起带走（v0.1.8）",
-    "数据表 schema 5：projects 加一列 pinned，老库自动补列（v0.1.8）"
+    "v0.2.0（构建号 20）",
+    "记工不再只有「数量 × 单价」一种算法。",
+    "- 记工分三类（类型还能自己加）：",
+    "- **天工**：点「半天」或「一天」，填日单价，合计自动算出一半或一天",
+    "- **计量**：工作内容 × 数量 × 单价；一条填不完就「添加一条工作内容」，最后自动汇总（原来的按件按米归到这条）",
+    "- **其他**：材料代购、临时帮工这种说不清算法的，直接填这一笔多少钱",
+    "- 三类都能写备注、都能附照片；「保存，再记一笔」只清这一笔的内容，项目/类型/工序/单价留着",
+    "- 明细按类型说话：天工写「半天 / 一天」，计量写工作内容（多条写「N 项工作内容」），不再一律显示数量 × 单价",
+    "- 数据表升到 6：`work_records` 加 `kind`（类型）与 `lines_json`（计量明细），老库就地加列、账一条不动；换机传数据把类型与明细一起带走，老快照没有这两项就按「计量 + 一笔数量×单价」读",
+    "- 字不再撑破版面：正文约 16sp、按钮 16sp / 52dp；手机把显示大小调到最大时最多按 1.2 倍算，看不清再用「更大字」放大一档（总倍率不超过 1.4）"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.1.9/work-ledger-v0.1.9.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.0/work-ledger-v0.2.0.apk"
   ]
 }

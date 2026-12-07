@@ -1,27 +1,28 @@
 {
-  "version": "0.2.2",
-  "build": 22,
+  "version": "0.2.3",
+  "build": 23,
   "packageName": "com.lx0507.workledger",
-  "minSupportedBuild": 12,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
-  "sizeBytes": 65794992,
-  "sha256": "89b9c788e80342706317c296708a96089b8f62e371c986674e2c54294257fa69",
-  "publishedAt": "2026-12-07T09:03:52.889Z",
+  "minSupportedBuild": 13,
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
+  "sizeBytes": 66188272,
+  "sha256": "2c4e97291cf55fb8f80886001c2a3a5ccc4343fb2ef739468c268ac06516fda5",
+  "publishedAt": "2026-12-07T10:43:09.635Z",
   "changelog": [
-    "v0.2.2（构建号 22）：「工序」整体移除，记工只剩「项目 → 类型」",
-    "内置 8 个工序与「＋新工序」入口删掉，自建类型仍可长按删除",
-    "数据表升到 v7：删 work_records.process 列，清掉旧工序与处方设置（升级前自动备份）",
-    "明细搜索、账期明细、电脑看账网页、CSV 与换机快照都不再带工序",
-    "不再使用 Actions 缓存：删掉缓存清理工作流，构建不再 cache: true（每次多花 5–8 分钟）",
-    "双击保存不会再多建一条同月账期（ensureLedger 改成单事务）",
-    "修 4 处弹窗未关就取 ScaffoldMessenger 的时序问题",
-    "首页与记工详情页金额防挤压、长项目名不再撑高卡片",
-    "flutter analyze 0 error / 0 warning，单测 35 条全过"
+    "v0.2.3（构建号 23）",
+    "导出的东西终于像一张正经表了：以前那份 CSV 只有 8 列，工作内容、收款流水、账期全都没进去，一条支出还会因为多一个字段挤到第 9 列。这版改成**一次导出、一个 Excel 工作簿、5 张表**。",
+    "- **「我的 › 导出明细」现在给的是 xlsx**：说明 / 工时明细 / 收入 / 账期 / 支出，5 张表分别带自己的合计行，金额列是 `#,##0.00` 格式，Excel、WPS、手机自带表格都能直接打开继续求和",
+    "- **工作内容单独一列**：`lines_json` 里的每一行拼成「名称 数量单位 × 单价 元」用「；」连起来。这一笔有多行明细时，数量 / 单位 / 单价三列**留空**——那是合计口径，硬塞一个单价就会出现「65 × 5 = 325、金额却是 825」的假等式",
+    "- **收款与账期也导出来了**：收入表按「收款 / 借支」分行并带账期，账期表 14 列（工时、其他应收、调整、应收、已收、借支、尾款、约定结算日、状态都用 `LedgerSummary` 现算），末行给待收合计",
+    "- **电脑网页多一个「下载 Excel」**：`/export.xlsx` 和手机上导出的是同一份工作簿（共用 `lib/data/export_workbook.dart`），入口放在「下载 CSV」前面",
+    "- **CSV 修成固定 9 列**：表头 `类型 / 日期 / 项目 / 分类 / 数量 / 单位 / 单价(元) / 金额(元) / 备注`，支出行的分类归到「分类」列，不再挤到备注里；仍然带 UTF-8 BOM",
+    "- **依赖换了**：删掉 `csv`（8.0.2，已经没有调用方），加上 `archive`（3.6.1，MIT）——xlsx 本质就是个 zip，用它的 `ZipEncoder` 拼字节流，不引第三方 Excel 库",
+    "- 新增 `lib/core/utils/xlsx.dart`（薄薄一层 XML 拼装：inlineStr 写文本、`<v>` 写数字、4 个单元格样式、冻结首行、列宽按中日韩字符算）与 `lib/data/export_workbook.dart`（把库里的数据铺成 5 张表）",
+    "- **列数错了会当场报错**：`buildXlsx` 校验「有表头的表必须是等宽矩形」，否则抛 `ArgumentError` 并写明表名与第几行——列数错位比崩溃更难发现"
   ],
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.2/work-ledger-v0.2.2.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.2.3/work-ledger-v0.2.3.apk"
   ]
 }

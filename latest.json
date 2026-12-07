@@ -1,17 +1,17 @@
 {
-  "version": "0.0.3",
-  "build": 3,
+  "version": "0.0.4",
+  "build": 4,
   "packageName": "com.lx0507.workledger",
   "minSupportedBuild": 1,
-  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.3/work-ledger-v0.0.3.apk",
-  "sizeBytes": 76764614,
-  "sha256": "7d3e487d0696963bb9aa5fd72874e0f4d3971102672693dbf386c03b3a16771c",
-  "publishedAt": "2026-12-07T02:34:46.642Z",
-  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.3（构建号 3）\n\n双机传数据 + 记工照片：换机不丢账，工票随手拍。\n\n- 我的 › 换机传数据：旧机点「显示配对二维码」，新机用「接收数据」扫码取数\n- 局域网直传，不经过任何服务器；一次性 token、10 分钟自动过期、只接受同网段请求\n- 只提供只读导出，没有写入接口；按 uuid + 更新时间合并，删除优先，冲突保留本机\n- 合并全程一个事务，中途失败一条都不落；完成后显示新增/更新/删除/跳过的条数\n- 记工照片：选项目后可直接拍照或从相册选，缩到 1600px/80% 存进 App 私有目录，数据库只留路径\n- 账期明细里的每条记工都带照片缩略图，点开账期就能核对工票；照片文件丢了只显示占位图，不影响账务\n- 关于页新增「软件使用说明」四步上手\n\n## v0.0.2（构建号 2）\n\nP0 主体功能落地：记工、账期、汇总、数据四块接上真实数据库，首页与设置页串起来。",
+  "apkUrl": "https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.4/work-ledger-v0.0.4.apk",
+  "sizeBytes": 78419666,
+  "sha256": "f8bf9a398e1336126d4345dc41d68f16329e686b647fed742a8f1809ebf290da",
+  "publishedAt": "2026-12-07T02:40:24.326Z",
+  "changelog": "# 更新日志\n\n版本规则见方案 §7：从 v0.0.1 起每次 +0.0.1，v0.0.9 的下一版为 v0.1.0；\n构建号（versionCode）每版 +1，永不重置。\n\n## v0.0.4（构建号 4）\n\n账期到期提醒：该收的钱别再等想起来。\n\n- 账期新增「约定结算日」：新建账期默认次月 15 日，账期页里点一下就能改或清除\n- 到期前一周、到期当天各提醒一次；逾期未结清的每天 9 点提醒一次，结清后自动撤\n- 提醒走本地通知，不联网、不需要账号；权限只在你打开开关时申请一次\n- 我的 › 提醒：开关可随时关掉，并显示当前实际排上的提醒条数\n- 数据库升到 v2（账期加 due_date），升级老数据不丢不乱\n- 单测加到 16 条：新增结算日倒计时口径（无结算日 / 还有 N 天 / 今天 / 逾期 / 结清）\n\n## v0.0.3（构建号 3）\n\n双机传数据 + 记工照片：换机不丢账，工票随手拍。",
   "force": false,
   "mirrors": [
-    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.3/work-ledger-v0.0.3.apk",
-    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.3/work-ledger-v0.0.3.apk",
-    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.3/work-ledger-v0.0.3.apk"
+    "https://ghfast.top/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.4/work-ledger-v0.0.4.apk",
+    "https://ghproxy.net/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.4/work-ledger-v0.0.4.apk",
+    "https://gh-proxy.com/https://github.com/LX0507/work-ledger-ota/releases/download/v0.0.4/work-ledger-v0.0.4.apk"
   ]
 }
